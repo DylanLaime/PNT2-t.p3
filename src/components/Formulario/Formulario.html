@@ -1,0 +1,72 @@
+
+<section class="card">
+  <div class="card-header"><h3>Formulario TP3</h3></div>
+  <div class="card-body">
+    <!--- Formulario --->         
+    <form novalidate @submit.prevent="enviar">  
+      <div class="form-group mb-2">
+        
+        <label>Nombre</label>
+        <input 
+          type="text" 
+          class="form-control" 
+          v-model.trim="formData.nombre" 
+          @input="formDirty.nombre=true"
+        >
+        <!--- Validacion --->
+        <div v-if="errorNombre.mostrar" class="alert alert-danger my-1">
+          {{ errorNombre.mensaje }}
+        </div>
+      </div>
+
+      <div class="form-group mb-2">
+        <label>Edad</label>
+        <input 
+          type="number" 
+          class="form-control" 
+          v-model.number="formData.edad" 
+          @input="formDirty.edad=true"
+        >
+        <!--- Validacion --->
+        <div v-if="errorEdad.mostrar" class="alert alert-danger my-1">
+          {{ errorEdad.mensaje }}
+        </div>
+      </div>
+
+      <div class="form-group mb-2">
+        <label>Email</label>
+        <input 
+          type="email" 
+          class="form-control" 
+          v-model.trim="formData.email" 
+          @input="formDirty.email=true"
+        >
+        <!--- Validacion --->
+        <div v-if="errorEmail.mostrar" class="alert alert-danger my-1">
+          {{ errorEmail.mensaje }}
+        </div>
+      </div>
+
+      <button class="btn btn-success mt-2" :disabled="estadoBotonDeshabilitado()">Enviar</button>
+    </form>
+
+    <hr>
+    
+    <h5>Datos ingresados</h5>
+    <!--- Tabla ---> 
+    <div v-if="usuariosIngresados.length">
+      <table class="table table-dark table-striped">
+        <thead>
+          <tr><th>Nombre</th><th>Edad</th><th>Email</th></tr>
+        </thead>
+        <tbody>
+          <tr v-for="(user, index) in usuariosIngresados" :key="index">
+            <td>{{ user.nombre }}</td>
+            <td>{{ user.edad }}</td>
+            <td>{{ user.email }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
